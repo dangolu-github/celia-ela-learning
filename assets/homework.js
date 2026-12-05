@@ -110,7 +110,10 @@
     if(a.intro)(reading?readPane:head).append(el('p',a.intro,reading?'passage-intro':'lead'));
     if(a.instructions&&a.instructions.length){const guide=toggleSection('Instructions','instructions','work-instructions');const ul=el('ul');a.instructions.forEach(t=>ul.append(el('li',t)));guide.append(ul);(reading?questionTop:head).append(guide);}
     if(reading){if(a.passage.author)readPane.append(el('p',a.passage.author,'muted passage-author'));
-      if(a.passage.lines){const block=el('div',null,'poem-lines');block.dataset.printLines='';a.passage.lines.forEach((line,i)=>{const row=el('div',null,'poem-line');row.append(el('span',(i+1)%5===0?String(i+1):'','line-number'),el('span',line));block.append(row);});readPane.append(block);}
+      // 2026-12-05: optional passage.breaks {"<line>": "" | "*"} = a stanza gap (or a section mark) after that line, and
+      // passage.notes [{line, term, text}] = the footnotes printed with the poem. Neither changes the line numbering.
+      if(a.passage.lines){const block=el('div',null,'poem-lines');block.dataset.printLines='';const br=a.passage.breaks||{};a.passage.lines.forEach((line,i)=>{const row=el('div',null,'poem-line');row.append(el('span',(i+1)%5===0?String(i+1):'','line-number'),el('span',line));block.append(row);const k=String(i+1);if(Object.prototype.hasOwnProperty.call(br,k)){const gap=el('div',br[k]||null,br[k]?'poem-break poem-break-mark':'poem-break');gap.setAttribute('aria-hidden','true');block.append(gap);}});readPane.append(block);
+        if(a.passage.notes&&a.passage.notes.length){const notes=el('div',null,'passage-notes');a.passage.notes.forEach(n=>{const p=el('p');p.append(el('sup',String(n.line)),el('i',' '+n.term),document.createTextNode(' — '+n.text));notes.append(p);});readPane.append(notes);}}
       else(a.passage.paragraphs||[]).forEach(t=>readPane.append(el('p',t)));}
     // Word help (2026-10-22): a fixed two-column list. Each meaning is already in place but blurred; tapping a word reveals it
     // without moving anything else (the first version expanded chips and reflowed the list).

@@ -110,6 +110,9 @@ body.reading-layout main{padding:8px 10px}body.reading-layout main>nav{gap:4px 1
 body.reading-layout #assignment-head .eyebrow{display:none}body.reading-layout #assignment-head h1{font-size:18px;margin:0 0 2px}body.reading-layout .work-toolbar{margin:4px 0 8px}
 body.reading-layout .reading-split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,45fr) minmax(0,55fr);gap:10px}
 .reading-split>.reading-pane{padding:0 14px 16px}.reading-split .passage-title{margin:0 -14px 4px;padding:8px 14px;font-size:17px}.reading-pane .poem-lines{font-size:16px}
+/* 2026-12-05: stanza gaps, section marks and footnotes printed with a poem (passage.breaks / passage.notes) */
+.poem-break{height:.85em}.poem-break-mark{height:auto;padding-left:calc(2em + 12px);color:var(--muted);line-height:1.4}
+.passage-notes{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font:14px/1.55 Arial,sans-serif;color:var(--muted)}.passage-notes p{margin:4px 0}.passage-notes sup{margin-right:2px}
 body.reading-layout.typing .reading-split{grid-template-rows:minmax(0,22fr) minmax(0,78fr)}
 body.focus.reading-layout .reading-split{grid-template-rows:minmax(0,1fr)}
 }
